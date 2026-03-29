@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Quem está assistindo na Netflix?</h1>
+        <p>Escolha seu perfil para continuar.</p>
+        <button
+          id="theme-toggle"
+          aria-label="Alternar entre modo escuro e claro"
+        >
+          🌙
+        </button>
+      </header>
+
+      <ul class="profiles" aria-label="Perfis disponíveis">
+        <ul>
+          <li>
+            <article
+              class="profile"
+              tabindex="0"
+              role="button"
+              aria-label="Selecionar Perfil 1"
+            >
+              <figure>
+                <img
+                  src="assets/perfil-1.jpg"
+                  alt="Retrato frontal de uma mulher de cabelos curtos e traje formal escuro sobre um fundo verde-oliva."
+                />
+                <figcaption>Caio</figcaption>
+              </figure>
+            </article>
+          </li>
+
+          <li>
+            <article
+              class="profile"
+              tabindex="0"
+              role="button"
+              aria-label="Selecionar Perfil 2"
+            >
+              <figure>
+                <img src="assets/perfil-2.jpg" alt="Imagem de um boné azul" />
+                <figcaption>Bruno</figcaption>
+              </figure>
+            </article>
+          </li>
+
+          <li>
+            <article
+              class="profile"
+              tabindex="0"
+              role="button"
+              aria-label="Selecionar Perfil 2"
+            >
+              <figure>
+                <img src="assets/perfil-3.jpg" alt="Imagem de um boné azul" />
+                <figcaption>Duda</figcaption>
+              </figure>
+            </article>
+          </li>
+
+          <li>
+            <article
+              class="profile"
+              tabindex="0"
+              role="button"
+              aria-label="Selecionar Perfil 2"
+            >
+              <figure>
+                <img src="assets/perfil-4.jpg" alt="Imagem de um boné azul" />
+                <figcaption>Rose</figcaption>
+              </figure>
+            </article>
+          </li>
+        </ul>
+      </ul>
+    </main>
+    <script>
+      const themeToggle = document.getElementById("theme-toggle");
+      const body = document.body;
+
+      // Verifica se há preferência salva no localStorage
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme) {
+        body.classList.add(savedTheme);
+        themeToggle.textContent = savedTheme === "light-mode" ? "🌙" : "☀️";
+      }
+
+      // Alterna o tema ao clicar no botão
+      themeToggle.addEventListener("click", () => {
+        body.classList.toggle("light-mode");
+        const currentTheme = body.classList.contains("light-mode")
+          ? "light-mode"
+          : "";
+        localStorage.setItem("theme", currentTheme);
+        themeToggle.textContent = currentTheme === "light-mode" ? "🌙" : "☀️";
+      });
+    </script>
+  </body>
+</html>
